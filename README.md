@@ -4,7 +4,7 @@ Plugin de Claude Code (licencia MIT): un asistente para programar que le sirve a
 no edita sin la orden del usuario, deja CHANGELOG en cada commit, nunca firma como IA y manda el trabajo largo a agentes
 de fondo. Nació de las reglas de trabajo de ac.
 
-Estado: **v0.4.3** (2026-12-11). Qué cambió y por qué: `docs/DESIGN.md`; los datos: `docs/evidencia.md`.
+Estado: **v0.4.4** (2026-12-11). Qué cambió y por qué: `docs/DESIGN.md`; los datos: `docs/evidencia.md`.
 
 ## Qué trae
 - **Estilo** `plugins/miniale/output-styles/ac.md`: las 11 reglas de trabajo (nacieron de las de ac). Se aplica solo al
@@ -29,8 +29,8 @@ Necesitas Claude Code v2.1.292 o más nuevo (`claude --version`). Nada más: sup
 ```
 claude plugin install miniale --marketplace ac-craft8/miniale --scope user
 ```
-Abre una sesión nueva y listo. Probado el 2026-12-11 en una configuración vacía: instala miniale y sus 2 dependencias
-en unos 5 segundos.
+Abre una sesión nueva y listo. Probado el 2026-12-11 en una configuración vacía y sin llave SSH de GitHub: instala
+miniale y sus 2 dependencias en unos 5 segundos.
 
 Con un Claude Code más viejo, en dos pasos:
 ```

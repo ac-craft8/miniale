@@ -11,8 +11,8 @@
     {
       "name": "superpowers",
       "source": {
-        "source": "github",
-        "repo": "obra/superpowers",
+        "source": "url",
+        "url": "https://github.com/obra/superpowers.git",
         "ref": "v7.0.2",
         "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
       },

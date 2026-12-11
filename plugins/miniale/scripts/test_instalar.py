@@ -49,6 +49,10 @@ class InstallTest(unittest.TestCase):
             with self.subTest(name):
                 source = entries[name]["source"]
                 self.assertRegex(source["sha"], r"^[0-9a-f]{40}$")
+                # A "github" source is cloned over SSH with no HTTPS
+                # retry: it fails on a machine without a GitHub key.
+                self.assertNotEqual(source["source"], "github")
+                self.assertTrue(source["url"].startswith("https://"))
 
     def test_c_readme_one_command(self):
         """The README installs with one command and asks for no access."""
