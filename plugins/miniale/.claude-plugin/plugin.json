@@ -1,0 +1,8 @@
+{
+  "name": "miniale",
+  "version": "0.4.3",
+  "description": "Asistente para programar: estilo, reglas, guardias y agentes que crecen con el uso.",
+  "author": { "name": "ac" },
+  "license": "MIT",
+  "dependencies": ["superpowers", "caveman"]
+}

@@ -1,0 +1,8 @@
+# todo (ideas y pedidos de ac pendientes)
+
+- [x] 2026-12-03 · Evaluar y agregar las Gold Rules (31) a miniale — paso 1 hecho en v0.3 (capas A/B/C + skill gold-rules). Falta el paso 2: comprobación mecánica por regla, tras la revisión de ac.
+- [x] 2026-12-03 · CHANGELOG siempre: hook que bloquee el commit de código sin entrada en CHANGELOG. Hecho en v0.4 (2026-12-04): scripts/guardia_commit.py (salida [skip-changelog]; también niega el co-autor IA). ac: «tambien usar siempre changelog».
+- [x] 2026-12-03 · Ya es la gold rule 26 (con la 15), en capa_b.md como B26; CHANGELOG siempre ya es A-E13 + A-CL. Regla nueva: si el código usa APIs, registrar en un log cuánto se usa cada una (llamadas, costo) para poder monitorearlo. ac: «si se usan apis se debe de agregar en log cuanto se ocupa para que se pueda monitorear».
+- [x] 2026-12-03 · Subir miniale a un repo privado de GitHub: hecho el 2026-12-04, github.com/ac-craft8/miniale (privada, CI verde).(`gh` no está instalado). Al subirlo, la CI de .github/workflows/validate.yml empieza a correr.
+- [x] 2026-12-03 · Enrutador de intención: en cada mensaje, clasificar qué quiere ac (código, pregunta, bug, evaluar…) y cargar solo la skill que toca, en vez de un recordatorio fijo que crece. ac: «se puede solo hacer que lea un skill dependiendo de lo que llegue … usamos un modelo que evalua nuestra intencion». Hecho en v0.4 (2026-12-04) sin lector ni modelo extra: una skill por intención (cambio, bug, evaluar, idea, modo) con las frases de ac en la descripción; el modelo elige solo la que toca (ac: «a, y adelante con el plugin»).
+- [ ] 2026-12-04 · Correr las evals de v0.4 (cuestan; comando en README) y decidir con los números si el estilo y las guardias cambian la conducta.

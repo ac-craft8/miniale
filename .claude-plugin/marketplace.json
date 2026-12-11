@@ -1,0 +1,33 @@
+{
+  "name": "ac-lab",
+  "owner": { "name": "ac" },
+  "description": "Marketplace de miniale: miniale y los dos plugins de terceros de los que depende, fijados por sha.",
+  "plugins": [
+    {
+      "name": "miniale",
+      "source": "./plugins/miniale",
+      "description": "Asistente para programar: estilo (output style), skills por intención, guardias de solo lectura y de commit, y agentes de fondo. v0.4."
+    },
+    {
+      "name": "superpowers",
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers",
+        "ref": "v7.0.2",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "description": "Plugin de terceros (obra/superpowers v7.0.2, MIT), sin cambios: skills de depuración, pruebas, verificación y planes. Dependencia de miniale."
+    },
+    {
+      "name": "caveman",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/JuliusBrussee/caveman.git",
+        "path": "plugins/caveman",
+        "ref": "main",
+        "sha": "41d4d9afb04a62a4ced3285326998b44895493b1"
+      },
+      "description": "Plugin de terceros (JuliusBrussee/caveman, carpeta plugins/caveman, Apache-2.0), sin cambios ni relación oficial: modo de respuesta comprimida. Dependencia de miniale; apagado salvo que el usuario lo pida."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+name: Validar
+
+# En cada push y pull request: valida el marketplace y el plugin con
+# `claude plugin validate --strict` y corre todas las pruebas de Python.
+# No corre las evals (llaman al modelo y cuestan): esas las lanza ac a mano.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Instalar Claude Code
+        run: |
+          # El binario nativo a veces se atora al bajar: reintenta.
+          for intento in 1 2 3; do
+            npm install -g --include=optional @anthropic-ai/claude-code@latest || true
+            if claude --version; then exit 0; fi
+            sleep $((intento * 10))
+          done
+          echo "::error::Claude Code no se instalo en 3 intentos."
+          exit 1
+
+      - name: Validar marketplace y plugin (--strict)
+        run: |
+          claude plugin validate . --strict
+          claude plugin validate plugins/miniale --strict
+
+      - name: Pruebas de Python
+        run: |
+          set -e
+          git config --global user.name ci
+          git config --global user.email ci@example.invalid
+          for t in plugins/miniale/scripts/test_*.py; do
+            echo "== $t"
+            python3 "$t"
+          done

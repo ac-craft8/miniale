@@ -1,0 +1,27 @@
+{
+  "description": "miniale: guardia de solo lectura (tras «no edites» o «evalúa», hasta «aplica») y guardia de git commit (sin co-autor IA; código con CHANGELOG.md).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_lectura.py\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_commit.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
