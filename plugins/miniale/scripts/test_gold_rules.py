@@ -100,9 +100,14 @@ class GoldRulesTest(unittest.TestCase):
                     self.assertTrue(text.strip())
 
     def test_e_extra_from_ac(self):
-        """CHANGELOG always is in A; the API-use note sits under B26."""
+        """CHANGELOG and no-secrets are in A; API-use note is under B26."""
+        layer_a = " ".join(read(os.path.join(GOLD, "capa_a.md")).split())
         self.assertIn("- A-CL (ac 2026-12-03): Always keep a CHANGELOG",
-                      read(os.path.join(GOLD, "capa_a.md")))
+                      layer_a)
+        self.assertIn("- A-CF (ac 2026-12-11): Never share confidential "
+                      "info: keys, passwords, tokens and personal data "
+                      "never go to git or the web; they live in .env "
+                      "(git-ignored)", layer_a)
         layer_b = read(os.path.join(GOLD, "capa_b.md"))
         b26 = layer_b.index("- B26 (oro 26)")
         self.assertIn("how much each one is used",

@@ -32,6 +32,15 @@ sesiones reales de trabajo: qué respuestas fallaban y por qué.
   lee el mensaje.
 - **Guardia de commit**: `guardia_commit.py` niega el commit con co-autor IA y el que lleva código sin CHANGELOG.md
   (solo en repos con CHANGELOG.md en la raíz; salida `[skip-changelog]`).
+- **Guardia de secretos**: `guardia_secretos.py` niega el `git commit` que compartiría un secreto (regla A-CF de las
+  Gold Rules). Mira solo lo que el commit se llevaría: lo preparado (la copia del índice), las rutas de `git commit
+  <rutas>`, lo rastreado con `-a` y lo que agrega cada `git add` del mismo comando. Frena por nombre (`.env` y `.env.*`
+  salvo `.env.example`, `.sample`, `.template` y `.dist`; llaves SSH; `.netrc`; `.pgpass`; `.p12`; `.pfx`) y por contenido
+  de texto de hasta 1 MB (bloque de llave privada, llaves con prefijo conocido, cadena de conexión con contraseña,
+  contraseña o token asignado a un literal). Marcadores (`your`, `changeme`, `${...}`), lecturas del entorno y textos de
+  interfaz pasan; una línea con `miniale:permitir` se salta, solo con el OK del usuario. El mensaje dice el tipo y
+  archivo:línea, nunca el valor. Correos y datos personales no tienen candado: van solo en el texto de la regla. Tope de
+  300 archivos y 4 s; si se pasa, deja pasar y lo anota.
 - **Registro** (`scripts/registro.py`): modo y guardias anotan cada cambio de modo, cada negación y cada excepción
   tragada en `${CLAUDE_PLUGIN_DATA}/registro.jsonl` (tope 256 KB, sin comandos ni mensajes), para medir cuánto frenan.
 - **Agentes de fondo**: investigador (haiku, solo lee, con web), obrero (sonnet, cambios aprobados, precarga
@@ -50,6 +59,6 @@ sesiones reales de trabajo: qué respuestas fallaban y por qué.
 - El plugin nunca hace push por su cuenta: el push lo ordena el usuario.
 
 ## Pendiente
-- Comprobación mecánica por Gold Rule (hoy el modelo las califica al terminar).
+- Comprobación mecánica por Gold Rule (hoy el modelo las califica al terminar; solo A-CF tiene candado).
 - Medidor de respuesta al cerrar el turno (largo, tablas, más de una pregunta), primero solo registrando.
 - Lista de pendientes con ids y estado, y cola de preguntas de los agentes.

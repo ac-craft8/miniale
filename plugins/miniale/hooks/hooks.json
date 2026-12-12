@@ -1,5 +1,5 @@
 {
-  "description": "miniale: guardia de solo lectura (tras «no edites» o «evalúa», hasta «aplica») y guardia de git commit (sin co-autor IA; código con CHANGELOG.md).",
+  "description": "miniale: guardia de solo lectura (tras «no edites» o «evalúa», hasta «aplica»), guardia de git commit (sin co-autor IA; código con CHANGELOG.md) y guardia de secretos (frena el commit con llaves, contraseñas o archivos .env).",
   "hooks": {
     "PreToolUse": [
       {
@@ -18,6 +18,16 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_commit.py\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_secretos.py\"",
             "timeout": 5
           }
         ]

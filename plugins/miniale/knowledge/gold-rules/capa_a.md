@@ -13,3 +13,5 @@ solo donde nombraba rutas de blimsey. Calificación: ✅ / ❌ / -- con fecha yy
 - A-E13 (oro E13): Update the repo's docs (the file's own readme if it has one), README.md and CHANGELOG.md
   (blimsey: docs/<file>_readme.md, README.md and CHANGELOG.md)
 - A-CL (ac 2026-12-03): Always keep a CHANGELOG
+- A-CF (ac 2026-12-11): Never share confidential info: keys, passwords, tokens and personal data never go to git or the
+  web; they live in .env (git-ignored)

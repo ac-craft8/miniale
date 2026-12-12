@@ -4,7 +4,7 @@ Plugin de Claude Code (licencia MIT): un asistente para programar que le sirve a
 no edita sin la orden del usuario, deja CHANGELOG en cada commit, nunca firma como IA y manda el trabajo largo a agentes
 de fondo. Nació de las reglas de trabajo de ac.
 
-Estado: **v0.4.4** (2026-12-11). Qué cambió y por qué: `docs/DESIGN.md`; los datos: `docs/evidencia.md`.
+Estado: **v0.4.5** (2026-12-11). Qué cambió y por qué: `docs/DESIGN.md`; los datos: `docs/evidencia.md`.
 
 ## Qué trae
 - **Estilo** `plugins/miniale/output-styles/ac.md`: las 11 reglas de trabajo (nacieron de las de ac). Se aplica solo al
@@ -16,6 +16,8 @@ Estado: **v0.4.4** (2026-12-11). Qué cambió y por qué: `docs/DESIGN.md`; los 
 - **Guardias** (hooks PreToolUse, Python sin librerías externas, fallan abiertos, 5 s máximo):
   - solo lectura: tras «no edites» o «evalúa» niega editar y los comandos que cambian archivos hasta «aplica»;
   - commit: niega el commit que firma a una IA y el que lleva código sin CHANGELOG.md (salida: `[skip-changelog]`);
+  - secretos: niega el commit que lleva llaves, contraseñas o archivos `.env` (solo lo que el commit se llevaría; no
+    muestra el valor; salida: `miniale:permitir` en esa línea, con el OK del usuario);
   - cada cambio de modo, negación o error queda en `~/.claude/plugins/data/miniale-ac-lab/registro.jsonl` (sin comandos
     ni mensajes; tope 256 KB) para medir cuántas veces frenan.
 - **Agentes de fondo**: `investigador` (haiku, solo lee, con web), `obrero` (sonnet, hace cambios aprobados) y
