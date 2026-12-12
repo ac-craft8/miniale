@@ -4,7 +4,7 @@ Plugin de Claude Code (licencia MIT): un asistente para programar que le sirve a
 no edita sin la orden del usuario, deja CHANGELOG en cada commit, nunca firma como IA y manda el trabajo largo a agentes
 de fondo. Nació de las reglas de trabajo de ac.
 
-Estado: **v0.4.5** (2026-12-11). Qué cambió y por qué: `docs/DESIGN.md`; los datos: `docs/evidencia.md`.
+Estado: **v0.4.6** (2026-12-11). Qué cambió y por qué: `docs/DESIGN.md`; los datos: `docs/evidencia.md`.
 
 ## Qué trae
 - **Estilo** `plugins/miniale/output-styles/ac.md`: las 11 reglas de trabajo (nacieron de las de ac). Se aplica solo al

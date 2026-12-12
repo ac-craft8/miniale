@@ -40,7 +40,8 @@ sesiones reales de trabajo: qué respuestas fallaban y por qué.
   contraseña o token asignado a un literal). Marcadores (`your`, `changeme`, `${...}`), lecturas del entorno y textos de
   interfaz pasan; una línea con `miniale:permitir` se salta, solo con el OK del usuario. El mensaje dice el tipo y
   archivo:línea, nunca el valor. Correos y datos personales no tienen candado: van solo en el texto de la regla. Tope de
-  300 archivos y 4 s; si se pasa, deja pasar y lo anota.
+  5000 archivos y 4 s: lee primero el código propio y al final las librerías descargadas (node_modules, venv…); si se
+  pasa, deja pasar y lo anota.
 - **Registro** (`scripts/registro.py`): modo y guardias anotan cada cambio de modo, cada negación y cada excepción
   tragada en `${CLAUDE_PLUGIN_DATA}/registro.jsonl` (tope 256 KB, sin comandos ni mensajes), para medir cuánto frenan.
 - **Agentes de fondo**: investigador (haiku, solo lee, con web), obrero (sonnet, cambios aprobados, precarga

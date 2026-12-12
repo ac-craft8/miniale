@@ -14,7 +14,9 @@ and what each `git add` of the same command stages. Denies when:
 A line marked «miniale:permitir» is skipped. The message names the kind
 and the place (file:line), never the value, and says how to fix it.
 Fails open: on any error or doubt it prints nothing and exits 0; the
-number of files and the time are capped because the hook has 5 s.
+number of files and the time are capped because the hook has 5 s. The
+user's own files are read first, downloaded libraries (node_modules,
+venv ...) last.
 """
 
 import bisect
@@ -38,7 +40,7 @@ import registro  # noqa: E402
 PERMITIR = "miniale:permitir"
 MAX_BYTES = 1024 * 1024        # larger text files are not read
 MAX_TOTAL = 8 * MAX_BYTES      # staged text read per commit
-MAX_ARCHIVOS = 300             # files read per commit
+MAX_ARCHIVOS = 5000            # files read per commit
 MAX_HALLAZGOS = 5              # findings kept per file and in the message
 LINEA_CONFIG = 1000            # longer lines of a config file are skipped
 BINARIO = 8192                 # a NUL in this many bytes means binary
@@ -46,6 +48,9 @@ PRESUPUESTO = 4.0              # seconds for the whole hook (limit is 5)
 TIEMPO = 2.0                   # seconds for one git call
 
 EJEMPLOS = {".env.example", ".env.sample", ".env.template", ".env.dist"}
+# Downloaded libraries: read after the user's own files.
+LIBRERIAS = {"node_modules", "bower_components", "jspm_packages", "vendor",
+             "venv", ".venv", "site-packages", "Pods", ".yarn"}
 LLAVES_SSH = {"id_rsa", "id_dsa", "id_ecdsa", "id_ed25519"}
 CONTRASENAS = {".netrc", ".pgpass"}
 CERTIFICADOS = (".p12", ".pfx")
@@ -347,7 +352,8 @@ def leer_arbol(root: str, ruta: str):
 def examinar(root: str, indice: set, arbol: set, limite: float) -> list:
     """Return [(what, path, line)] found in the files of the commit."""
     datos = os.environ.get("CLAUDE_PLUGIN_DATA", "")
-    todos = sorted(indice | arbol)
+    todos = sorted(indice | arbol, key=lambda r: (
+        not LIBRERIAS.isdisjoint(r.split("/")), r))
     hallazgos = [(por_nombre(r), r, 0) for r in todos if por_nombre(r)]
     marcados = {h[1] for h in hallazgos}
     pendientes = [r for r in todos if r not in marcados]

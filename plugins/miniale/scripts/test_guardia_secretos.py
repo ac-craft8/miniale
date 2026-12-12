@@ -536,6 +536,23 @@ class GuardiaSecretosTest(unittest.TestCase):
                 "")
             self.assertIn("f9.py:1", guardia_secretos.revisar(
                 "git commit -m x", self.repo))
+        # Own code is read first, downloaded libraries (node_modules) last.
+        sh(self.repo, "rm", "-rq", "--cached", ".")
+        for n in range(4):
+            self.sube("node_modules/p%d.js" % n, "x = 1\n")
+        self.sube("src/app.py", "x = '%s'\n" % claves()[0][1])
+        with mock.patch.dict(os.environ, entorno), \
+                mock.patch.object(guardia_secretos, "MAX_ARCHIVOS", 3):
+            self.assertIn("src/app.py:1", guardia_secretos.revisar(
+                "git commit -m x", self.repo))
+        # The real cap reads a commit of 400 files to its last file.
+        for n in range(400):
+            self.escribe("g/%03d.py" % n, "x = 1\n")
+        self.escribe("g/999.py", "x = '%s'\n" % claves()[0][1])
+        sh(self.repo, "add", "g")
+        with mock.patch.dict(os.environ, entorno):
+            self.assertIn("g/999.py:1", guardia_secretos.revisar(
+                "git commit -m x", self.repo))
 
     def test_x2_hostile_text_is_fast(self):
         """Odd 1 MB texts are scanned in well under the 5 s of the hook."""
