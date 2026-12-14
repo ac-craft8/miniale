@@ -492,7 +492,7 @@ class GuardiaSecretosTest(unittest.TestCase):
         self.assertNotIn(clave[5:], json.dumps(filas))
 
     def test_w_message_shape(self):
-        """The message is plain Spanish: what, where, how to fix it."""
+        """Spanish what, where and how to fix it, plus an English line."""
         lineas = ["# linea %d\n" % n for n in range(1, 12)]
         self.sube("sub/app.py", "".join(lineas) + "x = '%s'\n"
                   % claves()[0][1])
@@ -501,7 +501,8 @@ class GuardiaSecretosTest(unittest.TestCase):
             "miniale: este commit compartiría un secreto (posible llave "
             "de OpenAI en sub/app.py:12)."), reason)
         for texto in (".env", ".gitignore", "os.environ", "process.env",
-                      "repite el commit", "miniale:permitir", "usuario"):
+                      "repite el commit", "miniale:permitir", "usuario",
+                      "This commit would share a secret"):
             self.assertIn(texto, reason)
         self.sube("otro.py", "x = '%s'\n" % claves()[3][1])
         reason = self.guardia("git commit -m x")
@@ -581,7 +582,7 @@ class GuardiaSecretosTest(unittest.TestCase):
                          'guardia_secretos.py"')
         self.assertLessEqual(entry[0][1]["timeout"], 5)
         self.assertEqual(len(groups), 3)
-        self.assertIn("secretos", hooks["description"])
+        self.assertIn("secrets guard", hooks["description"])
 
     def test_z_house_rules(self):
         """Importable, ≤79 columns, a docstring per def, header, ours ok."""

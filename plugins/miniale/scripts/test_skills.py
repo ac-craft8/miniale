@@ -13,20 +13,27 @@ SKILLS = os.path.join(HERE, "..", "skills")
 # Words of ac (from his messages) each description must carry, so the
 # model routes by itself without a keyword reader.
 PHRASES = {
-    "cambio": ["«aplica»", "«adelante»", "«implementa»"],
-    "bug": ["«no funciona»", "«sigue sin funcionar»", "«dejo de funcionar»"],
-    "evaluar": ["«evalua»", "«evalúa»", "«no edites»"],
-    "idea": ["«me gustaria»", "«creo que»", "todo.md"],
+    "cambio": ["«aplica»", "«adelante»", "«implementa»", '"apply"',
+               '"go ahead"', '"implement"', "«hazlo ya»", '"just do it"'],
+    "bug": ["«no funciona»", "«sigue sin funcionar»", "«dejo de funcionar»",
+            '"it doesn\'t work"', '"still not working"'],
+    "evaluar": ["«evalua»", "«evalúa»", "«no edites»", '"evaluate"',
+                '"don\'t edit"'],
+    "idea": ["«me gustaria»", "«creo que»", "todo.md", '"I\'d like"',
+             '"I think"'],
+    "modo": ["«no edites»", "«aplica»", '"don\'t edit"', '"apply"'],
 }
 
 # Steps each body must keep (the part of ac's rules the skill carries).
 STEPS = {
     "cambio": ["miniale:gold-rules", "CHANGELOG.md", "«¿estás listo?»",
+               "1 o 2 preguntas fáciles", "Cambio chico: directo",
                "nunca `git add -A`", "Sin Co-Authored-By",
                "(pedido del usuario «cita»)",
-               "qué quedó (hash) · qué falta · dónde verlo"],
+               "qué quedó · qué falta · dónde verlo (sin códigos)"],
     "bug": ["Causa raíz antes que parche", "«¿estás listo?»",
-            "superpowers:systematic-debugging", "solo ese error"],
+            "superpowers:systematic-debugging", "solo ese error",
+            "hazlo directo"],
     "evaluar": ["miniale:modo", "`lectura`", "número y de dónde sale",
                 "miniale:investigador", "100 palabras"],
     "idea": ["No es orden", "`todo.md`", "Seguimos con"],

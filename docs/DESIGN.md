@@ -4,7 +4,7 @@ Qué hace cada pieza y por qué. Los números que respaldan las decisiones está
 cada cambio, en `CHANGELOG.md`.
 
 ## Idea
-Un asistente para programar que contesta corto y llano, no edita sin orden, deja CHANGELOG en cada commit, nunca firma
+Un asistente para programar que contesta corto y llano en el idioma en que le escriben, no edita sin orden, deja CHANGELOG en cada commit, nunca firma
 como IA y manda el trabajo largo a agentes de fondo para que la terminal quede libre. Las reglas salieron de medir
 sesiones reales de trabajo: qué respuestas fallaban y por qué.
 
@@ -20,9 +20,21 @@ sesiones reales de trabajo: qué respuestas fallaban y por qué.
   - trabajo de ~15+ herramientas a un agente de fondo, con el costo escrito en el chat antes de llamarlo (antes, 0 de
     10 agentes avisaban el costo);
   - sin «otras opciones» no pedidas (alargaban la respuesta a 115-117 palabras).
-  Además dice cómo usar superpowers dentro de estas reglas y deja caveman apagado. ~500 palabras (~850 tokens).
+  Además dice cómo usar superpowers dentro de estas reglas y deja caveman apagado. ~630 palabras (~1,100 tokens).
+- **Idioma** (párrafo aparte en el estilo, antes de las 11 reglas): se contesta en el idioma del último mensaje, con
+  las frases fijas en ese idioma (en inglés Yes / No / Almost, «ready?», «apply», «don't edit»); docs, CHANGELOG y
+  commits siguen el idioma del repo (si es nuevo, el del usuario). Las reglas siguen escritas en español. Skills y
+  agentes se describen en inglés y llevan las frases de los dos idiomas; los mensajes de las guardias van en español
+  e inglés porque un script no sabe en qué idioma escribe la persona.
+- **Cuándo pregunta antes de construir** (regla 4, decisión del usuario 2026-12-14): algo nuevo (app, página,
+  programa, función), aunque sea orden directa, lleva 1 o 2 preguntas fáciles con letras; contestadas, construye sin
+  otra confirmación. «Hazlo ya» las salta. Arreglos y cambios chicos van directo, también una falla chica con la
+  causa vista (skill bug).
+- **Sin códigos para la persona**: no salen números de regla ni de commit salvo que los pida. Las Gold Rules se
+  siguen calificando; lo que falle se dice en palabras llanas («sin probar»).
 - **Skills por intención**: cambio, bug, evaluar, idea y modo. La descripción lleva las frases con que se piden
-  («aplica», «sigue sin funcionar», «evalúa», «me gustaría»), así el modelo elige la que toca sin un lector aparte.
+  («aplica» o «apply», «sigue sin funcionar» o «still not working», «evalúa», «me gustaría»), así el modelo elige la
+  que toca sin un lector aparte.
 - **Gold Rules por capas** (`knowledge/gold-rules/`, skill gold-rules): capa A en todo repo, capa B si el cambio toca
   código, capa C solo en el proyecto de origen de las reglas. Se cargan antes de editar y de cada commit, así su texto
   no se paga en cada mensaje. Cada regla está en una sola capa y conserva su número de origen.

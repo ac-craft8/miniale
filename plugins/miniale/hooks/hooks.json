@@ -1,5 +1,5 @@
 {
-  "description": "miniale: guardia de solo lectura (tras «no edites» o «evalúa», hasta «aplica»), guardia de git commit (sin co-autor IA; código con CHANGELOG.md) y guardia de secretos (frena el commit con llaves, contraseñas o archivos .env).",
+  "description": "miniale: read-only guard (after \"don't edit\" or \"evaluate\", until \"apply\"), git commit guard (no AI co-author; code needs CHANGELOG.md) and secrets guard (stops a commit with keys, passwords or .env files).",
   "hooks": {
     "PreToolUse": [
       {

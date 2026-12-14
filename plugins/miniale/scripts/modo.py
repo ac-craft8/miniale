@@ -4,8 +4,9 @@
 Mission: store and report whether this session may edit files.
 One-shot: prints one line and exits 0.
 
-The skill miniale:modo runs it when the user says «no edites» or «evalúa»
-(lectura) or «aplica» (libre). guardia_lectura.py reads the same state
+The skill miniale:modo runs it when the user says «no edites» or «evalúa»,
+"don't edit" or "evaluate" (lectura), or «aplica», "apply" (libre). The
+line it prints is in Spanish and English. guardia_lectura.py reads that state
 before each edit. One small file per session under the plugin's data
 folder; no file means libre. Never fails: always exits 0.
 """
@@ -29,11 +30,15 @@ LIBRE = "libre"
 VIEJO_S = 7 * 24 * 3600
 
 MENSAJES = {
-    LECTURA: "Modo lectura: nada se edita hasta que el usuario diga «aplica».",
-    LIBRE: "Modo libre: ya se puede editar (con skill miniale:cambio).",
+    LECTURA: ("Modo lectura: nada se edita hasta que el usuario diga "
+              "«aplica». / Read-only mode: nothing is edited until the user "
+              "says \"apply\"."),
+    LIBRE: ("Modo libre: ya se puede editar (con skill miniale:cambio). / "
+            "Free mode: editing is allowed (with skill miniale:cambio)."),
 }
 SIN_DATOS = ("Modo sin guardar (falta la sesión o la carpeta de datos): "
-             "sigue la regla a mano.")
+             "sigue la regla a mano. / Mode not saved (no session or data "
+             "folder): follow the rule by hand.")
 
 
 def carpeta(datos: str) -> str:

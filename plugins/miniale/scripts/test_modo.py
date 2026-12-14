@@ -104,6 +104,7 @@ class ModoTest(unittest.TestCase):
             with self.subTest(tool):
                 reason = self.guardia(tool, {key: "/repo/a.py"})
                 self.assertIn("«aplica»", reason)
+                self.assertIn('"apply"', reason)
                 self.assertIn("miniale:modo", reason)
 
     def test_f_read_only_temp_paths_allowed(self):
@@ -198,8 +199,10 @@ class ModoTest(unittest.TestCase):
         """Messages and docstrings say «el usuario», never ac."""
         self.assertIn("hasta que el usuario diga «aplica»",
                       self.modo("lectura"))
+        self.assertIn('until the user says "apply"', self.modo("lectura"))
         reason = self.guardia("Edit", {"file_path": "/repo/a.py"})
         self.assertIn("el usuario dijo «no edites» o «evalúa»", reason)
+        self.assertIn('the user said "don\'t edit" or "evaluate"', reason)
         for path in (MODO, GUARDIA):
             with open(path, encoding="utf-8") as handle:
                 with self.subTest(path):

@@ -56,7 +56,12 @@ class InstallTest(unittest.TestCase):
 
     def test_c_readme_one_command(self):
         """The README installs with one command and asks for no access."""
+        spanish = read(os.path.join(REPO, "README.es.md"))
         self.assertIn(ONE_COMMAND, self.readme)
+        self.assertIn(ONE_COMMAND, spanish)
+        self.assertIn("(README.es.md)", self.readme)
+        self.assertIn("(README.md)", spanish)
+        self.assertNotIn("repo privada", spanish)
         self.assertNotIn("repo privada", self.readme)
         self.assertNotIn("Plugin privado", self.readme)
         self.assertNotIn("privado", self.market["description"])

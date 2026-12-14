@@ -14,6 +14,8 @@ dentro de blimsey. Cada regla conserva su número de origen para mapearla de vue
 `A-E4 (oro E4)` la regla de edición E4. Una regla con texto generalizado lleva entre paréntesis la redacción de blimsey;
 el texto original completo de esas reglas vive en `capa_c.md`.
 
-Calificación (como en blimsey): cada regla ✅ / ❌ / -- con fecha `yyyy-mm-dd`. Comprobación mecánica: A-CF la cuida
+Calificación (como en blimsey): cada regla ✅ / ❌ / -- con fecha `yyyy-mm-dd`. Se hace siempre, pero en el chat no
+salen números de regla ni marcas: lo que falle se dice en palabras llanas, salvo que el usuario pida los números.
+Comprobación mecánica: A-CF la cuida
 `scripts/guardia_secretos.py` al hacer commit (solo llaves, contraseñas y archivos .env; correos y datos personales van
 solo en el texto de la regla); las demás, aún no (siguiente paso, tras la revisión de ac).

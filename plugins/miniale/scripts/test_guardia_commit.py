@@ -69,6 +69,7 @@ class GuardiaCommitTest(unittest.TestCase):
                    "Co-Authored-By: Claude Opus <noreply@anthropic.com>\n"
                    "EOF\n)\"")
         self.assertIn("firma a una IA", self.guardia(heredoc))
+        self.assertIn("signed by an AI", self.guardia(heredoc))
 
     def test_b_human_coauthor_and_words_allowed(self):
         """A human co-author or talking about the rule is fine."""
@@ -92,6 +93,7 @@ class GuardiaCommitTest(unittest.TestCase):
         self.assertIn("sin CHANGELOG.md", reason)
         self.assertIn("app.py", reason)
         self.assertIn("[skip-changelog]", reason)
+        self.assertIn("no CHANGELOG.md entry", reason)
 
     def test_e_same_command_staging(self):
         """git add or commit -a in the same command count as staged."""

@@ -19,9 +19,9 @@ MARKETPLACE = os.path.join(ROOT, "..", "..", ".claude-plugin",
 WORD_AC = re.compile(r"\bac\b")
 
 # The style goes into the system prompt of every call: keep it small.
-# 520 words / 3,400 characters is about 1,000 tokens of Spanish text.
-WORDS_MAX = 520
-CHARS_MAX = 3400
+# 700 words / 4,300 characters is about 1,250 tokens of Spanish text.
+WORDS_MAX = 700
+CHARS_MAX = 4300
 
 # Rule titles, in order (the 11 rules of the card, updated 2026-12-04).
 TITLES = ["Corto", "Llano", "Leerlo", "Orden", "Solo lectura",
@@ -59,6 +59,15 @@ MUST = [
     "No uses diagnosing-superpowers ni writing-skills",
     "Sin visual companion",
     "Nunca ultracave ni megacave",
+    "contesta en el idioma del último mensaje del usuario",
+    "en inglés: Yes / No / Almost, \"ready?\", \"apply\"",
+    "\"don't edit\"",
+    "en el idioma del repo (si es nuevo, el del usuario)",
+    "primero 1 o 2 preguntas fáciles",
+    "construye sin pedir otra confirmación",
+    "\"just do it\"",
+    "Arreglos y cambios chicos: directo, sin preguntas",
+    "Sin códigos: no digas números de regla",
 ]
 
 

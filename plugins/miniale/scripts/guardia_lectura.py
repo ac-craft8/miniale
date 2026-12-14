@@ -29,7 +29,10 @@ ARCHIVOS = {"Edit", "Write", "NotebookEdit", "MultiEdit"}
 RAZON = ("miniale: modo lectura (el usuario dijo «no edites» o «evalúa»): {}. "
          "No cambies archivos. Si hace falta el cambio, dilo en una línea "
          "y pregunta «¿estás listo?»; espera «aplica» y entonces corre la "
-         "skill miniale:modo con libre.")
+         "skill miniale:modo con libre. / Read-only mode (the user said "
+         "\"don't edit\" or \"evaluate\"): change no files. If a change is "
+         "needed, say so in one line, ask \"ready?\" and wait for "
+         "\"apply\". Answer in the user's language.")
 
 # Commands that change files whatever their arguments.
 SIEMPRE = {"rm", "rmdir", "mv", "shred", "unlink", "truncate", "chmod",

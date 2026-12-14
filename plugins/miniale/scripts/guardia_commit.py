@@ -222,7 +222,9 @@ def revisar(cmd: str, cwd: str) -> str:
             return ("miniale: el mensaje del commit firma a una IA "
                     "(«{}»). el usuario lo prohíbe: quita esa línea (sin "
                     "Co-Authored-By ni «Generated with») y vuelve a hacer "
-                    "el commit.".format(firma))
+                    "el commit. / The commit message is signed by an AI, "
+                    "which the user forbids: remove that line and commit "
+                    "again.".format(firma))
         if SKIP in mensaje or SKIP in cmd:
             return ""
         return falta_changelog(repo, todo, rutas, added)
@@ -257,10 +259,13 @@ def falta_changelog(repo: str, todo: bool, rutas: list,
                          for f in files):
         return ""
     muestra = ", ".join(os.path.basename(f) for f in codigo[:3])
-    return ("miniale: este commit lleva código ({}) sin CHANGELOG.md. "
+    return ("miniale: este commit lleva código ({0}) sin CHANGELOG.md. "
             "Agrega una entrada arriba en CHANGELOG.md y súmala al commit "
-            "(git add CHANGELOG.md), o pon {} en el mensaje si de verdad "
-            "no aplica.".format(muestra, SKIP))
+            "(git add CHANGELOG.md), o pon {1} en el mensaje si de verdad "
+            "no aplica. / This commit has code but no CHANGELOG.md entry: "
+            "add one at the top, in the language of the repo, and include "
+            "it (git add CHANGELOG.md), or put {1} in the message if it "
+            "really does not apply.".format(muestra, SKIP))
 
 
 def main() -> int:

@@ -149,9 +149,11 @@ class GoldRulesTest(unittest.TestCase):
                                      read(os.path.join(HERE, name)))
 
     def test_i_skill_speaks_of_the_user(self):
-        """The operative skill says «el usuario»; credit stays in layers."""
+        """The skill says «el usuario» and reports in plain words."""
         self.assertIsNone(re.search(r"\bac\b", read(SKILL)))
         self.assertIn("lo que el usuario pidió", read(SKILL))
+        self.assertIn("en palabras llanas", read(SKILL))
+        self.assertNotIn("con el número de la regla", read(SKILL))
 
 
 if __name__ == "__main__":

@@ -459,6 +459,10 @@ def razon(hallazgos: list) -> str:
             "Saca {0} del commit sin borrarlo (git restore --staged {0}, "
             "o git rm --cached {0} si ya estaba rastreado) y agrégalo a "
             ".gitignore.".format(ruta))
+    partes.append(
+        "/ This commit would share a secret (a key, a password or a .env "
+        "file) in the files named above: keep it in a git-ignored .env and "
+        "out of the commit. If it is a false alarm, ask the user first.")
     return " ".join(partes)
 
 

@@ -98,11 +98,12 @@ class AgentsTest(unittest.TestCase):
             AGENTS, "investigador.md")))[0]["tools"])
 
     def test_d_report_and_question(self):
-        """Each ends with a short Spanish report and the PREGUNTA form."""
+        """Each ends with a short report and the PREGUNTA form."""
         for name in EXPECTED:
             _, body = split(read(os.path.join(AGENTS, name + ".md")))
             with self.subTest(name):
                 self.assertIn("150 palabras o menos", body)
+                self.assertIn("el idioma del encargo", body)
                 self.assertIn("PREGUNTA: una pregunta llana\na) ", body)
                 self.assertIn("\nb) ", body)
 
@@ -110,7 +111,7 @@ class AgentsTest(unittest.TestCase):
         """obrero: order first, gold rules, CHANGELOG, no push, no AI."""
         meta, body = split(read(os.path.join(AGENTS, "obrero.md")))
         self.assertEqual(meta["skills"], {"miniale:gold-rules"})
-        for phrase in ("«aplica»", "Gold Rules", "CHANGELOG.md",
+        for phrase in ("«aplica»", '"apply"', "Gold Rules", "CHANGELOG.md",
                        "Nunca push", "Nunca Co-Authored-By",
                        "nunca `git add -A`",
                        "(pedido del usuario «cita»)"):
