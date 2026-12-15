@@ -577,12 +577,49 @@ class GuardiaSecretosTest(unittest.TestCase):
                  if "guardia_secretos.py" in h["command"]]
         self.assertEqual(len(entry), 1)
         self.assertEqual(entry[0][0], "Bash")
+        script = '"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_secretos.py"'
         self.assertEqual(entry[0][1]["command"],
-                         'python3 "${CLAUDE_PLUGIN_ROOT}/scripts/'
-                         'guardia_secretos.py"')
+                         "python3 {0} || python {0}".format(script))
         self.assertLessEqual(entry[0][1]["timeout"], 5)
         self.assertEqual(len(groups), 3)
         self.assertIn("secrets guard", hooks["description"])
+        # On Windows python3 may be the Microsoft Store shortcut, which
+        # only fails: each of the three hooks must still deny, through
+        # python. When python3 works, python must never run (it would
+        # find stdin already read).
+        self.sube("app.py", "x = '%s'\n" % claves()[0][1])
+        subprocess.run([sys.executable, os.path.join(HERE, "modo.py"),
+                        "lectura", "--sesion", "s", "--datos", self.datos],
+                       check=True, capture_output=True, timeout=10)
+        stdin = json.dumps({
+            "session_id": "s", "hook_event_name": "PreToolUse",
+            "cwd": self.repo, "tool_name": "Bash", "tool_input": {
+                "command": "git commit -m 'x\n\nCo-Authored-By: Claude'"}})
+        binario = os.path.join(self.datos, "bin")
+        marca = os.path.join(self.datos, "python_corrio")
+        os.makedirs(binario)
+        entorno = dict(os.environ, CLAUDE_PLUGIN_DATA=self.datos,
+                       CLAUDE_PLUGIN_ROOT=os.path.abspath(ROOT),
+                       PATH=binario + os.pathsep + os.environ["PATH"])
+        real = 'exec "%s" "$@"' % sys.executable
+        for caso, python3, python in (
+                ("python3 fails", "exit 49", real),
+                ("python3 works", real, ': > "%s"; exit 1' % marca)):
+            for nombre, cuerpo in (("python3", python3), ("python", python)):
+                path = os.path.join(binario, nombre)
+                with open(path, "w", encoding="utf-8") as handle:
+                    handle.write("#!/bin/sh\n%s\n" % cuerpo)
+                os.chmod(path, 0o755)
+            for hook in [h for g in groups for h in g["hooks"]]:
+                with self.subTest(caso=caso, hook=hook["command"]):
+                    proc = subprocess.run(
+                        ["sh", "-c", hook["command"]], input=stdin,
+                        env=entorno, capture_output=True, text=True,
+                        timeout=15)
+                    self.assertEqual(proc.returncode, 0)
+                    self.assertEqual(json.loads(proc.stdout)[
+                        "hookSpecificOutput"]["permissionDecision"], "deny")
+        self.assertFalse(os.path.exists(marca))
 
     def test_z_house_rules(self):
         """Importable, ≤79 columns, a docstring per def, header, ours ok."""

@@ -194,6 +194,29 @@ class ModoTest(unittest.TestCase):
         self.assertIn('scripts/modo.py" "$0" --sesion "${CLAUDE_SESSION_ID}"'
                       ' --datos "${CLAUDE_PLUGIN_DATA}"', skill)
         self.assertIn("\n!`python3", skill)
+        # python is the way out where python3 only fails (Windows): each
+        # half of the command needs its own permission rule.
+        for python in ("python3", "python"):
+            self.assertIn('Bash({} "${{CLAUDE_PLUGIN_ROOT}}/scripts/'
+                          'modo.py" *)'.format(python), skill)
+        command = re.search(r"\n!`([^`]+)`", skill).group(1)
+        binario = os.path.join(self.datos, "bin")
+        os.makedirs(binario)
+        for nombre, cuerpo in (("python3", "exit 49"),
+                               ("python", 'exec "%s" "$@"' % sys.executable)):
+            path = os.path.join(binario, nombre)
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write("#!/bin/sh\n%s\n" % cuerpo)
+            os.chmod(path, 0o755)
+        entorno = dict(os.environ, CLAUDE_PLUGIN_ROOT=os.path.abspath(ROOT),
+                       CLAUDE_PLUGIN_DATA=self.datos,
+                       CLAUDE_SESSION_ID=SESION,
+                       PATH=binario + os.pathsep + os.environ["PATH"])
+        proc = subprocess.run(["sh", "-c", command, "lectura"], env=entorno,
+                              capture_output=True, text=True, timeout=10)
+        self.assertEqual(proc.returncode, 0)
+        self.assertIn("Modo lectura", proc.stdout)
+        self.assertTrue(self.guardia("Edit", {"file_path": "/repo/a.py"}))
 
     def test_m_speaks_of_the_user(self):
         """Messages and docstrings say «el usuario», never ac."""

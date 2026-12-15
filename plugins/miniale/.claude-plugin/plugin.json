@@ -1,6 +1,6 @@
 {
   "name": "miniale",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Coding assistant: short, plain answers in your language, working rules, safety checks and background agents.",
   "author": { "name": "ac" },
   "license": "MIT",

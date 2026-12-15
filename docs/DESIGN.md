@@ -20,12 +20,14 @@ sesiones reales de trabajo: qué respuestas fallaban y por qué.
   - trabajo de ~15+ herramientas a un agente de fondo, con el costo escrito en el chat antes de llamarlo (antes, 0 de
     10 agentes avisaban el costo);
   - sin «otras opciones» no pedidas (alargaban la respuesta a 115-117 palabras).
-  Además dice cómo usar superpowers dentro de estas reglas y deja caveman apagado. ~630 palabras (~1,100 tokens).
+  Además dice cómo usar superpowers dentro de estas reglas y deja caveman apagado. ~680 palabras (~1,100 tokens).
 - **Idioma** (párrafo aparte en el estilo, antes de las 11 reglas): se contesta en el idioma del último mensaje, con
   las frases fijas en ese idioma (en inglés Yes / No / Almost, «ready?», «apply», «don't edit»); docs, CHANGELOG y
-  commits siguen el idioma del repo (si es nuevo, el del usuario). Las reglas siguen escritas en español. Skills y
-  agentes se describen en inglés y llevan las frases de los dos idiomas; los mensajes de las guardias van en español
-  e inglés porque un script no sabe en qué idioma escribe la persona.
+  commits siguen el idioma del repo (si es nuevo, el del usuario). Las reglas siguen escritas en español. El párrafo
+  lleva además una frase en inglés (el español de las reglas no dice nada del idioma de la persona). Medido el
+  2026-12-14 en preguntas cortas en inglés: sin la frase 2 de 8 salieron en español; con ella, 1 de 11. No está
+  resuelto del todo. Skills y agentes se describen en inglés y llevan las frases de los dos idiomas; los mensajes de
+  las guardias van en español e inglés porque un script no sabe en qué idioma escribe la persona.
 - **Cuándo pregunta antes de construir** (regla 4, decisión del usuario 2026-12-14): algo nuevo (app, página,
   programa, función), aunque sea orden directa, lleva 1 o 2 preguntas fáciles con letras; contestadas, construye sin
   otra confirmación. «Hazlo ya» las salta. Arreglos y cambios chicos van directo, también una falla chica con la
@@ -68,6 +70,11 @@ sesiones reales de trabajo: qué respuestas fallaban y por qué.
 ## Seguridad
 - Los hooks corren como el usuario y fuera del sandbox: scripts cortos de Python, solo librería estándar, sin red,
   5 s máximo. Fallan abiertos (si dudan, no bloquean) y dicen en una línea por qué bloquean y cómo saltarlo.
+- Los hooks y la skill modo llaman `python3` y, si falla, `python`: en Windows `python3` puede ser el atajo de la
+  Microsoft Store, que sale con error y Claude Code dejaba pasar todo. El script devuelve siempre 0, así que con un
+  `python3` que funciona corre una sola vez (la segunda no tendría stdin). Depende de que el atajo no lea la entrada ni
+  escriba en la salida (el reporte 57946 de anthropics/claude-code dice que no escribe nada). Sin probar en Windows.
+  Falta: los candados no miran la herramienta PowerShell, que en Windows suele ser la principal.
 - La repo no lleva datos crudos de sesiones, claves, correos, IPs ni datos de hardware.
 - El plugin nunca hace push por su cuenta: el push lo ordena el usuario.
 

@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_lectura.py\"",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_lectura.py\" || python \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_lectura.py\"",
             "timeout": 5
           }
         ]
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_commit.py\"",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_commit.py\" || python \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_commit.py\"",
             "timeout": 5
           }
         ]
@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_secretos.py\"",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_secretos.py\" || python \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia_secretos.py\"",
             "timeout": 5
           }
         ]

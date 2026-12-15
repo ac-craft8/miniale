@@ -60,6 +60,7 @@ MUST = [
     "Sin visual companion",
     "Nunca ultracave ni megacave",
     "contesta en el idioma del último mensaje del usuario",
+    "the Spanish of these rules says nothing about their language",
     "en inglés: Yes / No / Almost, \"ready?\", \"apply\"",
     "\"don't edit\"",
     "en el idioma del repo (si es nuevo, el del usuario)",
